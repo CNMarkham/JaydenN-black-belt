@@ -1,5 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Security.Claims;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerMove : MonoBehaviour
@@ -25,13 +27,12 @@ public class PlayerMove : MonoBehaviour
 
         rb.velocity = transform.forward * vertical * speed + transform.right * horizontal * speed + Vector3.up * rb.velocity.y;
 
-        //Jump
-        canJump = Physics.BoxCast(transform.position, Vector3.one/2, Vector3.down, Quaternion.identity, .75f,ground);
+            Climb climb = GetComponent<Climb>();
+            canJump = Physics.BoxCast(transform.position, Vector3.one/2, Vector3.down, Quaternion.identity, .75f,ground);
         if (Input.GetKeyDown(KeyCode.Space) && canJump)
         {
-            rb.AddForce(Vector3.up * 10f, ForceMode.Impulse);
+            rb.AddForce(Vector3.up * 9.75f, ForceMode.Impulse);
+            rb.useGravity = true;
         }
-
-
     }
 }

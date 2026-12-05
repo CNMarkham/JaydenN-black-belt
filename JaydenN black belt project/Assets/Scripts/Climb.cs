@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Climb : MonoBehaviour
@@ -16,10 +17,10 @@ public class Climb : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space) && canClimb ==  true)
+        if (Input.GetKeyDown(KeyCode.Space) && canClimb ==  true && player.canJump == false)
         {
             player.rb.velocity = Vector3.zero;
-            player.rb.AddForce(Vector3.up * 4f, ForceMode.Impulse);
+            player.rb.AddForce(Vector3.up * 9f, ForceMode.Impulse);
             player.rb.useGravity = true;
         }
     }
