@@ -37,12 +37,5 @@ public class PlayerMove : MonoBehaviour
             rb.AddForce(Vector3.up * 9.75f, ForceMode.Impulse);
             rb.useGravity = true;
         }
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            if (Input.GetKeyDown(KeyCode.LeftShift))
-            {
-                rb.AddForce(Vector3.up * 20f, ForceMode.Impulse);
-            }
-        }
     }
 }
