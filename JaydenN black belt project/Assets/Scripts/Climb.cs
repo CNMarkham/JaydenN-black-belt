@@ -32,7 +32,6 @@ public class Climb : MonoBehaviour
         if (collision.gameObject.CompareTag("Climbable"))
         {
         player.rb.velocity = Vector3.zero;
-        player.rb.useGravity = false;
         canClimb = true;
         if(collision.gameObject.GetComponent<Rigidbody>() != null)
         {

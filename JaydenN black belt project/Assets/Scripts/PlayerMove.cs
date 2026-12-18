@@ -31,8 +31,18 @@ public class PlayerMove : MonoBehaviour
             canJump = Physics.BoxCast(transform.position, Vector3.one/2, Vector3.down, Quaternion.identity, .75f,ground);
         if (Input.GetKeyDown(KeyCode.Space) && canJump)
         {
+            Vector3 temp = rb.velocity;
+            temp.y = 0;
+            rb.velocity = temp;
             rb.AddForce(Vector3.up * 9.75f, ForceMode.Impulse);
             rb.useGravity = true;
+        }
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            if (Input.GetKeyDown(KeyCode.LeftShift))
+            {
+                rb.AddForce(Vector3.up * 20f, ForceMode.Impulse);
+            }
         }
     }
 }

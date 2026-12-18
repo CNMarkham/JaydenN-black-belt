@@ -16,7 +16,7 @@ public class CameraVertical : MonoBehaviour
     {
         float mouseY = Input.GetAxis("Mouse Y");
         rotation -= mouseY;
-        rotation = Mathf.Clamp(rotation, -30, 30);
+        rotation = Mathf.Clamp(rotation, -40, 40);
         transform.localRotation = Quaternion.Euler(rotation,0,0);
         //transform.Rotate(Vector3.left * mouseY);
     }
