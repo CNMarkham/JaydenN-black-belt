@@ -5,36 +5,33 @@ using UnityEngine.UIElements;
 
 public class Collect : MonoBehaviour
 {
-    // Start is called before the first frame update
+    public GameObject holding;
+    
+    // Update is called once per frame
     void Start()
     {
-        gameObject.SetActive(false);
+        holding.SetActive(false);   
     }
-
-    // Update is called once per frame
-    void Update()
+    private void OnTriggerEnter(Collider other)
     {
-        
-    }
-    private void OnCollisionEnter(Collision collision)
-    {
-        if (collision.gameObject.CompareTag("collect"))
+        if (other.gameObject.CompareTag("collect"))
         {
             Debug.Log("Collecting");
-            //Won't destroy the collectable object
-            Destroy(collision.gameObject);
-            //It doesn't become visible after collecting the object
-            gameObject.SetActive(true);
+            Destroy(other.gameObject);
+            holding.SetActive(true);
         }
     }
-    private void OnCollisionExit(Collision collision)
+   private void OnTriggerExit(Collider collision)
     {
-        if (gameObject.activeInHierarchy)
+        if (holding.activeInHierarchy)
         {
             if (collision.gameObject.CompareTag("locked"))
             {
-                gameObject.SetActive(false);
+                holding.SetActive(false);
                 Destroy(collision.gameObject);
+            }else
+            {
+                Debug.Log("Need key");
             }
         }
     }

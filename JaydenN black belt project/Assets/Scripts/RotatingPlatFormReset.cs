@@ -43,7 +43,6 @@ public class RotatingPlatFormReset : MonoBehaviour
             }
         }
     }
-
     private void OnCollisionExit(Collision collision)
     {
         if (collision.gameObject.CompareTag("Player"))
